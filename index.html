@@ -1,933 +1,505 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Prospecting Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap');
-
-:root {
-  --navy: #0F2B45;
-  --navy-mid: #1A3D5C;
-  --accent: #3B82F6;
-  --accent-glow: rgba(59, 130, 246, 0.12);
-  --accent-text: #2563EB;
-  --surface: #FFFFFF;
-  --surface-alt: #F8FAFC;
-  --surface-hover: #F1F5F9;
-  --border: #E2E8F0;
-  --border-light: #F1F5F9;
-  --text: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #94A3B8;
-  --tag-bg: #EFF6FF;
-  --tag-text: #1D4ED8;
-  --warn-bg: #FEF3C7;
-  --warn-text: #92400E;
-  --green: #10B981;
-  --green-bg: #ECFDF5;
-  --green-text: #065F46;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
-  --shadow-md: 0 4px 12px rgba(15,23,42,0.08), 0 2px 4px rgba(15,23,42,0.04);
-  --shadow-lg: 0 10px 30px rgba(15,23,42,0.1), 0 4px 8px rgba(15,23,42,0.05);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--surface-alt);
-  color: var(--text);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-.container { display: flex; height: 100vh; }
-
-/* ── Sidebar ── */
-.sidebar {
-  width: 272px;
-  min-width: 272px;
-  background: var(--navy);
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.sidebar::-webkit-scrollbar { width: 4px; }
-.sidebar::-webkit-scrollbar-track { background: transparent; }
-.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
-
-.sidebar-brand {
-  padding: 24px 22px 20px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-
-.sidebar-brand h2 {
-  font-size: 15px;
-  font-weight: 700;
-  color: #FFFFFF;
-  letter-spacing: 0.02em;
-  line-height: 1.3;
-}
-
-.sidebar-brand .brand-sub {
-  font-size: 11px;
-  color: rgba(255,255,255,0.4);
-  font-weight: 500;
-  margin-top: 3px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.nav-section {
-  padding: 16px 0 4px;
-}
-
-.nav-group-label {
-  font-size: 10px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.3);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0 22px 8px;
-}
-
-.nav-item {
-  display: flex;
-  align-items: center;
-  padding: 8px 22px;
-  font-size: 13px;
-  font-weight: 500;
-  color: rgba(255,255,255,0.55);
-  cursor: pointer;
-  border-left: 3px solid transparent;
-  transition: all 0.15s ease;
-  user-select: none;
-  gap: 8px;
-}
-
-.nav-item:hover {
-  color: rgba(255,255,255,0.85);
-  background: rgba(255,255,255,0.05);
-}
-
-.nav-item.active {
-  color: #FFFFFF;
-  background: rgba(59, 130, 246, 0.15);
-  border-left-color: var(--accent);
-  font-weight: 600;
-}
-
-.nav-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.2);
-  flex-shrink: 0;
-}
-
-.nav-item.active .nav-dot { background: var(--accent); }
-.nav-item:hover .nav-dot { background: rgba(255,255,255,0.5); }
-
-.sidebar-footer {
-  margin-top: auto;
-  padding: 16px 22px;
-  border-top: 1px solid rgba(255,255,255,0.08);
-}
-
-.sidebar-footer span {
-  font-size: 10px;
-  color: rgba(255,255,255,0.25);
-  letter-spacing: 0.04em;
-}
-
-/* ── Main ── */
-.main {
-  flex: 1;
-  overflow-y: auto;
-  padding: 36px 44px;
-  background: var(--surface-alt);
-}
-
-.main::-webkit-scrollbar { width: 6px; }
-.main::-webkit-scrollbar-track { background: transparent; }
-.main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-
-.page-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 20px;
-  background: var(--tag-bg);
-  color: var(--tag-text);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 14px;
-}
-
-.page-badge::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.page-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 4px;
-  letter-spacing: -0.01em;
-}
-
-.page-subtitle {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 24px;
-  font-weight: 500;
-}
-
-/* ── Context box ── */
-.context-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 18px;
-  margin-bottom: 24px;
-  background: var(--tag-bg);
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(59,130,246,0.12);
-}
-
-.context-icon {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
-  font-size: 11px;
-  color: white;
-  font-weight: 700;
-}
-
-.context-text {
-  font-size: 13px;
-  color: var(--accent-text);
-  line-height: 1.55;
-  font-weight: 500;
-}
-
-/* ── Script card ── */
-.script-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px 28px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s;
-}
-
-.script-card:hover { box-shadow: var(--shadow-md); }
-
-.script-label {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.script-label::before {
-  content: '';
-  width: 16px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 1px;
-}
-
-.script-text {
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--text);
-}
-
-.placeholder {
-  display: inline;
-  background: var(--warn-bg);
-  color: var(--warn-text);
-  border-radius: 4px;
-  padding: 2px 7px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-/* ── Divider ── */
-.divider {
-  height: 1px;
-  background: linear-gradient(to right, var(--border), transparent);
-  margin: 32px 0;
-}
-
-/* ── Objections ── */
-.objections-section { margin-top: 0; }
-
-.objections-header {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.objections-header::before {
-  content: '';
-  width: 3px;
-  height: 14px;
-  background: var(--accent);
-  border-radius: 2px;
-}
-
-.objection-reminder {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  margin-bottom: 14px;
-  background: var(--green-bg);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--green-text);
-  line-height: 1.4;
-}
-
-.objection-reminder-icon {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--green);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 12px;
-  color: white;
-}
-
-/* ── Lead types ── */
-.lead-types-section {
-  margin-bottom: 20px;
-}
-
-.lead-types-header {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.lead-types-header::before {
-  content: '';
-  width: 3px;
-  height: 14px;
-  background: var(--warn-text);
-  border-radius: 2px;
-}
-
-.lead-types-hint {
-  font-size: 12px;
-  color: var(--text-secondary);
-  font-weight: 500;
-  margin-bottom: 10px;
-  font-style: italic;
-  line-height: 1.5;
-}
-
-.lead-types-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.lead-tag {
-  display: inline-flex;
-  align-items: center;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 6px;
-  background: var(--warn-bg);
-  color: var(--warn-text);
-  letter-spacing: 0.02em;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.lead-tag-filter {
-  background: var(--tag-bg);
-  color: var(--accent-text);
-  border: 1px dashed rgba(59, 130, 246, 0.35);
-}
-
-.objection-item {
-  margin-bottom: 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  transition: all 0.2s;
-}
-
-.objection-item:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-glow), var(--shadow-sm); }
-
-.objection-q {
-  padding: 12px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--navy);
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  user-select: none;
-  transition: background 0.15s;
-}
-
-.objection-q:hover { background: var(--surface-hover); }
-
-.chevron {
-  font-size: 10px;
-  color: var(--text-muted);
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  flex-shrink: 0;
-  margin-left: 12px;
-}
-
-.chevron.open { transform: rotate(180deg); color: var(--accent); }
-
-.objection-a {
-  padding: 16px 18px;
-  font-size: 14px;
-  line-height: 1.75;
-  color: var(--text);
-  border-top: 1px solid var(--border-light);
-  display: none;
-  background: var(--surface-alt);
-}
-
-.objection-a.open { display: block; animation: fadeSlide 0.2s ease; }
-
-@keyframes fadeSlide {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Responsive ── */
-@media (max-width: 840px) {
-  .container { flex-direction: column; }
-  .sidebar {
-    width: 100%; min-width: 100%; height: auto;
-    flex-direction: row; flex-wrap: wrap; padding: 12px 16px; gap: 4px;
-  }
-  .sidebar-brand { width: 100%; padding: 8px 4px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .nav-group-label { width: 100%; padding: 8px 4px 2px; }
-  .nav-item { padding: 6px 12px; border-left: none; border-radius: 6px; font-size: 12px; }
-  .nav-item.active { border-left: none; border-radius: 6px; }
-  .nav-dot { display: none; }
-  .sidebar-footer { display: none; }
-  .main { padding: 20px 16px; }
-  .page-title { font-size: 20px; }
-  .script-card { padding: 18px 20px; }
-}
+body{margin:0;background:#F4F5F7}
+a{color:#1F4FB8}a:hover{color:#163A88}
+.pc-item:hover{background:#E9EEF8}
+.pc-chip:hover{border-color:#1F4FB8}
+.pc-obj:hover{background:#F4F6FA}
+input:focus{outline:2px solid #1F4FB8;outline-offset:1px}
+button:focus-visible{outline:2px solid #1F4FB8;outline-offset:2px}
 </style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #14181F; background: #F4F5F7; min-height: 100vh; box-sizing: border-box">
 
-<div class="container">
-  <div class="sidebar">
-    <div class="sidebar-brand">
-      <h2>Phone Prospecting Playbook</h2>
-      <div class="brand-sub">Script &amp; Objection Library</div>
+  <header style="background: #14181F; color: #FFFFFF; padding: 18px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 14px">
+      <div style="width: 40px; height: 40px; border-radius: 10px; background: {{accent}}; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      </div>
+      <div>
+        <div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.01em">Phone Prospecting Playbook</div>
+        <div style="font-size: 13px; color: #B9C0CC">Pick a list. Pull it. Say this. Book the visit.</div>
+      </div>
     </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px">
+      <span style="padding: 6px 10px; border-radius: 999px; background: #22303F; color: #DDE6F2">Approved = read word for word</span>
+      <span style="padding: 6px 10px; border-radius: 999px; background: #22303F; color: #DDE6F2">Old playbook = proven wording</span>
+      <span style="padding: 6px 10px; border-radius: 999px; background: #3A2A12; color: #F7D9A8">Draft = waiting on Ryan</span>
+    </div>
+  </header>
 
-    <div class="nav-section">
-      <div class="nav-group-label">Medicare</div>
-      <div class="nav-item active" onclick="show('med-standard')"><span class="nav-dot"></span>Standard</div>
-      <div class="nav-item" onclick="show('med-t65')"><span class="nav-dot"></span>T65 (turning 65)</div>
-      <div class="nav-item" onclick="show('med-rate')"><span class="nav-dot"></span>Rate reduction</div>
-      <div class="nav-item" onclick="show('med-datacapture')"><span class="nav-dot"></span>Data capture</div>
-      <div class="nav-item" onclick="show('med-uhcgroup')"><span class="nav-dot"></span>UHC group (T65)</div>
-      <div class="nav-item" onclick="show('med-uhcclosed')"><span class="nav-dot"></span>UHC closed lost</div>
-      <div class="nav-item" onclick="show('med-wellcare')"><span class="nav-dot"></span>Wellcare leads</div>
-      <div class="nav-item" onclick="show('med-irmaa')"><span class="nav-dot"></span>IRMAA leads</div>
-    </div>
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; padding: 20px 28px 40px; max-width: 1480px; margin: 0 auto; box-sizing: border-box">
 
-    <div class="nav-section">
-      <div class="nav-group-label">Affinity</div>
-      <div class="nav-item" onclick="show('aff-eagles')"><span class="nav-dot"></span>Eagles approved phone script</div>
-      <div class="nav-item" onclick="show('aff-amlegwellcare')"><span class="nav-dot"></span>AmLeg Wellcare</div>
-      <div class="nav-item" onclick="show('aff-requested')"><span class="nav-dot"></span>Requested info</div>
-      <div class="nav-item" onclick="show('aff-cold')"><span class="nav-dot"></span>Cold list</div>
-    </div>
+    <nav aria-label="Lead lists" style="flex: 1 1 320px; max-width: 380px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 14px; overflow: hidden">
+      <div style="padding: 16px 16px 12px; border-bottom: 1px solid #E6E9EE; display: flex; flex-direction: column; gap: 12px">
+        <label for="pc-search" style="font-size: 12px; font-weight: 600; color: #4A5361; text-transform: uppercase; letter-spacing: 0.06em">Find your list</label>
+        <input id="pc-search" type="search" placeholder="Name, Lead Type or owner" value="{{q}}" onChange="{{onSearch}}" style="font: inherit; font-size: 15px; padding: 11px 12px; border: 1px solid #C9CFD8; border-radius: 10px; min-height: 44px; box-sizing: border-box; width: 100%">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px" role="group" aria-label="Filter by product">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+            <button type="button" class="pc-chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="max-height: 1080px; overflow-y: auto; padding: 6px 0 12px">
+        <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 20px 16px; font-size: 14px; color: #5B6472">No list matches. Clear the search or pick All.</div>
+        </sc-if>
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+          <div style="padding: 14px 16px 6px; font-size: 11px; font-weight: 700; color: #5B6472; text-transform: uppercase; letter-spacing: 0.08em">{{g.name}}</div>
+          <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+            <button type="button" class="pc-item" onClick="{{it.pick}}" aria-current="{{it.current}}" style="{{it.style}}">
+              <span style="flex: 1 1 auto; min-width: 0; text-align: left">
+                <span style="display: block; font-size: 14px; font-weight: 600; color: #14181F">{{it.name}}</span>
+                <span style="display: block; font-size: 12px; color: #5B6472; margin-top: 2px">{{it.product}} · {{it.count}}</span>
+              </span>
+            </button>
+          </sc-for>
+        </sc-for>
+      </div>
+    </nav>
 
-    <div class="nav-section">
-      <div class="nav-group-label">Long Term Care</div>
-      <div class="nav-item" onclick="show('ltc-affinity')"><span class="nav-dot"></span>LTC affinity groups</div>
-    </div>
+    <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 
-    <div class="nav-section">
-      <div class="nav-group-label">Final Expense</div>
-      <div class="nav-item" onclick="show('fe-standard')"><span class="nav-dot"></span>Standard</div>
-      <div class="nav-item" onclick="show('fe-tanya')"><span class="nav-dot"></span>Tanya Gilley orphan</div>
-    </div>
+      <section aria-labelledby="pc-title" style="background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 14px; padding: 24px 26px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; font-weight: 600">
+          <span style="padding: 5px 10px; border-radius: 999px; background: #EEF1F5; color: #3A4350">{{sel.group}}</span>
+          <span style="padding: 5px 10px; border-radius: 999px; background: #EEF1F5; color: #3A4350">{{sel.product}}</span>
+          <sc-if value="{{sel.hasOwner}}" hint-placeholder-val="{{ false }}">
+            <span style="padding: 5px 10px; border-radius: 999px; background: #FFF1DD; color: #7A4100">Owned by {{sel.owner}}</span>
+          </sc-if>
+        </div>
+        <h1 id="pc-title" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 36px; line-height: 1.1; margin: 12px 0 8px; letter-spacing: -0.02em">{{sel.name}}</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #333B46; max-width: 760px">{{sel.what}}</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px">
+          <div style="background: #F6F7F9; border-radius: 12px; padding: 14px 16px">
+            <div style="font-size: 12px; color: #5B6472; font-weight: 600">Contacts</div>
+            <div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 700; margin-top: 4px">{{sel.count}}</div>
+          </div>
+          <div style="background: #F6F7F9; border-radius: 12px; padding: 14px 16px">
+            <div style="font-size: 12px; color: #5B6472; font-weight: 600">Script</div>
+            <div style="font-size: 16px; font-weight: 700; margin-top: 6px">{{scr.name}}</div>
+          </div>
+        </div>
+      </section>
 
-    <div class="nav-section">
-      <div class="nav-group-label">Retirement</div>
-      <div class="nav-item" onclick="show('ret-standard')"><span class="nav-dot"></span>Retirement planning</div>
-    </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
 
-    <div class="nav-section">
-      <div class="nav-group-label">Orphan</div>
-      <div class="nav-item" onclick="show('orp-medicare')"><span class="nav-dot"></span>Orphan Medicare</div>
-      <div class="nav-item" onclick="show('orp-bankers')"><span class="nav-dot"></span>Banker's orphan</div>
-    </div>
+        <section aria-labelledby="pc-pull" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 14px; padding: 20px 22px">
+          <h2 id="pc-pull" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; margin: 0 0 4px">Pull it in GHL</h2>
+          <p style="margin: 0 0 14px; font-size: 13px; color: #5B6472">Contacts › Add filter. Save as smart list: “Your name - {{sel.name}}”.</p>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{pull}}" as="p" hint-placeholder-count="5">
+              <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45">
+                <span style="flex: 0 0 24px; height: 24px; border-radius: 999px; background: #EEF1F5; color: #3A4350; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{p.n}}</span>
+                <span style="min-width: 0">
+                  <span style="font-weight: 600">{{p.field}}</span> <span style="color: #5B6472">{{p.op}}</span> <span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #F1F3F6; padding: 1px 6px; border-radius: 5px; word-break: break-word">{{p.value}}</span>
+                  <sc-if value="{{p.hasNote}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 12px; color: #5B6472; margin-top: 2px">{{p.note}}</span></sc-if>
+                </span>
+              </li>
+            </sc-for>
+          </ol>
+          <div style="margin-top: 14px; padding: 10px 12px; background: #F6F7F9; border-radius: 10px; font-size: 12px; line-height: 1.5; color: #3A4350">Click <strong>Filters</strong>: <strong>Prospecting</strong> is the first section, right under the search box. It holds Lead Group, Lead List, Lead Product, Lead Type, Medicare Carrier, Medicare Plan Type and Textable. Don't see it at the top? Refresh your browser once. Use the <strong>Lead List</strong> dropdown, not Lead Type text.</div>
+        </section>
 
-    <div class="nav-section">
-      <div class="nav-group-label">Seminars</div>
-      <div class="nav-item" onclick="show('sem-ss')"><span class="nav-dot"></span>SS seminar</div>
-      <div class="nav-item" onclick="show('sem-medicare')"><span class="nav-dot"></span>Medicare seminar</div>
-    </div>
+        <section aria-labelledby="pc-check" style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 14px; padding: 20px 22px">
+          <h2 id="pc-check" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; margin: 0 0 12px">Before you dial</h2>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45">
+            <li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F4FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><path d="M20 6 9 17l-5-5"/></svg><span>DND is on? Don't call. Ever.</span></li>
+            <li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F4FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><path d="M20 6 9 17l-5-5"/></svg><span>List shows 0? You aren't a follower on it yet. Ask Ryan.</span></li>
+            <li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F4FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><path d="M20 6 9 17l-5-5"/></svg><span>Illinois contacts first.</span></li>
+            <li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F4FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><path d="M20 6 9 17l-5-5"/></svg><span>Medicare Advantage or Part D call to someone who didn't ask? CMS restricts those. Not sure? Ask Ryan first.</span></li>
+          </ul>
+          <sc-if value="{{sel.hasWarn}}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #FFF4E5; color: #6B3A00; font-size: 13px; line-height: 1.5"><strong>Heads up:</strong> {{sel.warn}}</div>
+          </sc-if>
+        </section>
+      </div>
 
-    <div class="sidebar-footer">
-      <span>KRS Geneva &middot; Key Retirement Solutions</span>
-    </div>
+      <section aria-labelledby="pc-say" style="background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 14px; padding: 24px 26px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+          <h2 id="pc-say" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; margin: 0">What to say</h2>
+          <span style="{{scr.badgeStyle}}">{{scr.badge}}</span>
+        </div>
+        <p style="margin: 6px 0 16px; font-size: 14px; color: #5B6472; line-height: 1.5">{{scr.note}}</p>
+        <sc-if value="{{scr.hasOpener}}" hint-placeholder-val="{{ true }}">
+          <div style="border-radius: 12px; background: #F3F6FC; padding: 22px 24px; font-size: 19px; line-height: 1.65; color: #14181F">
+            <sc-for list="{{opener}}" as="s" hint-placeholder-count="6"><span style="{{s.style}}">{{s.t}}</span></sc-for>
+          </div>
+          <div style="font-size: 12px; color: #5B6472; margin-top: 8px">Blue words are yours to fill in.</div>
+        </sc-if>
+        <sc-if value="{{sel.hasAlt}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 14px; font-size: 14px; color: #333B46"><strong>Other option:</strong> {{sel.alt}}</div>
+        </sc-if>
+      </section>
+
+      <sc-if value="{{scr.hasObj}}" hint-placeholder-val="{{ true }}">
+        <section aria-labelledby="pc-obj" style="background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 14px; padding: 24px 26px">
+          <h2 id="pc-obj" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; margin: 0 0 4px">When they push back</h2>
+          <p style="margin: 0 0 14px; font-size: 14px; color: #5B6472">Tap what they said. Answer, then close.</p>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{objs}}" as="o" hint-placeholder-count="5">
+              <div style="border: 1px solid #E1E5EB; border-radius: 12px; overflow: hidden">
+                <button type="button" class="pc-obj" onClick="{{o.toggle}}" aria-expanded="{{o.open}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 0; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; color: #14181F; text-align: left; cursor: pointer">
+                  <span>“{{o.q}}”</span>
+                  <span style="{{o.chev}}" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5361" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+                </button>
+                <sc-if value="{{o.open}}" hint-placeholder-val="{{ false }}">
+                  <div style="padding: 0 16px 16px; font-size: 16px; line-height: 1.6; color: #2B323C">{{o.a}} <span style="color: {{accent}}; font-weight: 600">{{close}}</span></div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <div style="position: sticky; bottom: 12px; background: #14181F; color: #FFFFFF; border-radius: 14px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: {{accent}}; padding: 5px 9px; border-radius: 6px">Always close</span>
+        <span style="font-size: 17px; font-weight: 500">“I'll be in your area in [City] next week. Do mornings or afternoons work better?”</span>
+      </div>
+    </main>
   </div>
-
-  <div class="main" id="main-content"></div>
 </div>
-
+</template>
 <script>
-const ph = (text) => `<span class="placeholder">[${text}]</span>`;
 
-// ── Script-specific objections ──
-const obj = {
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(p) { Object.assign(this.state, p); scheduleRender(); }
+}
 
-  medicare: [
-    { q: `"I'm not interested."`, a: `Totally fair. I'm not calling to sell you anything today. I just review people's Medicare options to make sure they're not overpaying. I want to make sure you're in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"What is this about?"`, a: `Good question. I work with all the top Medicare carriers in the state, so I help people make sure they're seeing everything available to them. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have Medicare."`, a: `I'd be worried if you didn't! That's actually why I'm calling. Most people I sit down with find out they're either paying too much or missing benefits they qualify for. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I have [Carrier] and I'm happy."`, a: `That's great, and I actually work with ${ph('Carrier')}. Here's the thing though, all these plans cover the same things. The only difference is what you're paying. Let me show you a side-by-side so you know for sure. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want to switch."`, a: `Not asking you to. If we sit down and your current plan is the best deal, I'll tell you that. But if there's money on the table, you'd want to know, right? I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I have a supplement already."`, a: `Perfect. Most people I work with do. I just run a quick comparison to make sure you're getting the best rate on what you already have. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  t65: [
-    { q: `"I'm not interested."`, a: `Totally fair. I'm not calling to sell you anything. I just help people who are coming up on 65 make sure they understand their Medicare options before their enrollment window opens. I want to make sure you're in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'm not turning 65 for a while."`, a: `That's actually the best time to start looking at this. Most people wish they'd started sooner because there are some deadlines that can cost you if you miss them. I just want to make sure you're set up right before anything kicks in. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'll just stay on my employer plan."`, a: `You might be able to, and that could be the right move. But there are some things you'll want to know about how your employer plan works alongside Medicare once you turn 65. I just want to make sure you have the full picture so there aren't any surprises. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't know anything about Medicare."`, a: `That's exactly why I'm calling. Most people turning 65 have a lot of questions and there's a lot of confusing information out there. I break it all down so it actually makes sense. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"My spouse handles all of that."`, a: `Perfect. Let's find a time that works for both of you. This is something you'll both want to hear. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better for you two?` },
-    { q: `"I already have someone helping me."`, a: `Good. I just want to make sure you've seen all the options. I work with all the top carriers in the state, so I can show you a side-by-side. If you're already in the best spot, I'll tell you that. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  medicareRate: [
-    { q: `"I'm not interested."`, a: `I hear you. I'm just checking to see if the recent changes to Medicare qualify you for a lower rate on your ${ph('Carrier')} plan. If they don't, I'll let you know. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"My rate is fine."`, a: `That's good to hear. What I find though is that a lot of people don't realize their rate has gone up or that they're now eligible for a better option. I just want to make sure you're not paying more than you need to. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already had someone review my plan."`, a: `Good. When was the last time? Things change every year with Medicare and what wasn't available before might be now. I just want to make sure you're still in the best position. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want to switch."`, a: `Not asking you to switch anything. I'm just checking to see if you qualify for a reduction on what you already have. If your plan is the best deal, I'll tell you that. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"What changes are you talking about?"`, a: `Great question. Medicare carriers adjust their rates and benefits every year. What I do is compare your current plan against everything that's available now to make sure you're still getting the best deal. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  uhcGroup: [
-    { q: `"I'm not interested."`, a: `I understand. The reason I'm calling though is that your UHC group plan has some changes coming up as you move to Medicare, and there are some deadlines you'll want to be aware of. I just want to make sure you're set up right before anything changes. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"My employer is handling it."`, a: `They'll handle the group plan side, but the Medicare transition is on you. That's the part I help with. I just want to make sure you have everything lined up so there aren't any gaps when your coverage changes. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have someone helping me."`, a: `Good. I just want to make sure you've seen all the options available specifically for people transitioning off a UHC group plan. If you're all set, I'll tell you that. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  uhcClosed: [
-    { q: `"I'm not interested."`, a: `Totally fair. I'm just circling back because you'd reached out about UHC Medicare before and I want to make sure we got that taken care of for you. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already took care of it."`, a: `Good to hear. I just want to make sure what you ended up with is still the best fit. Things change year to year and it's worth a quick look. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"That was a long time ago."`, a: `I know, and I apologize for the delay. The good news is the information I have for you is completely up to date. I just want to make sure you're in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I went with a different plan."`, a: `No problem at all. I just want to make sure what you're on is still the best deal. I work with all the carriers so I can do a quick comparison. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  wellcare: [
-    { q: `"I'm not interested."`, a: `I hear you. I'm just following up because you'd reached out about Wellcare Medicare and I want to make sure we got that taken care of. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have a Wellcare plan."`, a: `Good. That's actually one of the carriers I work with. I just want to make sure you're still on the best version of that plan and not missing anything. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I went with something else."`, a: `No problem. I just want to make sure what you ended up with is still working for you. I work with all the carriers so I can run a quick comparison. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"That was a long time ago."`, a: `I know, and I appreciate your patience. The information I have for you is completely current. I just want to make sure you're in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  irmaa: [
-    { q: `"I'm not interested."`, a: `I understand. Most people don't realize they might be overpaying on their Medicare premiums because of IRMAA. If there's a way to reduce or eliminate that surcharge, you'd want to know, right? I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"My accountant handles that."`, a: `Good. What I focus on is specifically the IRMAA surcharge side of things, which is a different angle than what most accountants look at. I work alongside accountants and financial advisors all the time. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I didn't know I was paying a surcharge."`, a: `A lot of people don't. If your income is above a certain threshold, Medicare adds a surcharge on top of your regular premium. That's what I help people look at. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have a financial advisor."`, a: `Good, you should. I work alongside advisors all the time. What I specialize in is specifically the Medicare surcharge reduction strategies, which is a different lane. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  affinityWellcare: [
-    { q: `"I'm not interested."`, a: `I hear you. As a Legion member, this is actually one of your benefits through the American Senior Benefits partnership. I just want to make sure your drug plan is still the best fit for you. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"My drug plan is fine."`, a: `Good to hear. What I see a lot though is that drug formularies change every year, and sometimes what was the best plan last year isn't anymore. I just want to make sure you're still in the best position. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"How did you get my information?"`, a: `Great question. American Senior Benefits is a national partner of the American Legion, and as a member this review is actually a benefit available to you. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already had my plan reviewed."`, a: `Good. When was the last time? Formularies and pricing change every year. I just want to make sure you're still getting the best deal as a Legion member. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  affinityRequested: [
-    { q: `"I'm not interested."`, a: `Totally understand. As a partner of ${ph('Group Name')} I just make sure every member gets the information they requested. I want to make sure you're in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already took care of that."`, a: `Good to hear. I just want to make sure everything's still working in your favor and you're getting the best rates available through your membership. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"How did you get my information?"`, a: `Great question. American Senior Benefits is a national partner of ${ph('Group Name')}, and you'd actually reached out through your membership requesting this information. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"That was a while ago."`, a: `I know, and I appreciate your patience. The information I have for you is completely current. I just want to make sure you get what you asked for. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  affinityCold: [
-    { q: `"I'm not interested."`, a: `I hear you. As a partner of ${ph('Group Name')} I just make sure every member knows what's available to them. I want to make sure you're in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"How did you get my information?"`, a: `Great question. American Senior Benefits is a national partner of ${ph('Group Name')}. As a member, you have access to some benefits that a lot of people don't know about. I just want to make sure you're aware of them. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have coverage."`, a: `Good. I just want to make sure you're getting the best rates available specifically through your ${ph('Group Name')} membership. A lot of members find out they have better options. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I never requested anything."`, a: `You're right, and I appreciate you taking my call. American Senior Benefits is a national partner of ${ph('Group Name')} and part of what we do is reach out to members to make sure they know about the benefits available to them. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  ltc: [
-    { q: `"I'm not interested."`, a: `I hear you. As part of your ${ph('Group Name')} membership this is actually included as an educational benefit. I just want to make sure you know what's available to you. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have long-term care coverage."`, a: `Good. You're ahead of most people. What I see a lot though is policies where the cost has gone up or the benefits have quietly changed. Let me take a quick look and make sure everything still lines up for you. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"That's too expensive."`, a: `I hear that a lot, and most people are surprised at what the options actually look like once we sit down. Let me show you what's out there. If it doesn't make sense, no hard feelings. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'll just pay out of pocket."`, a: `A lot of people say that. What I like to do is just lay out what a year of care actually costs so you can see the full picture. Then it's your call. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"My kids will take care of me."`, a: `That's great that you have that kind of family. What most people realize is that having a plan actually takes the weight off their kids instead of putting it on them. I just want to make sure you're in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  finalExpense: [
-    { q: `"I'm not interested."`, a: `I get it. I'm just getting the information out to people who requested it. I want to make sure you and your family are in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have life insurance."`, a: `Good, that puts you ahead. What I run into a lot is people who have coverage but it's either not enough or they're paying more than they need to. Let me take a look and make sure everything still lines up. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"My spouse handles all of that."`, a: `Perfect. Let's find a time that works for both of you. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better for you two?` },
-    { q: `"I can't afford it."`, a: `I hear that. Most people are surprised at how affordable the options actually are. Some plans run just a couple bucks a day. Let me show you and you can decide if it makes sense. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want to think about that."`, a: `Nobody does, I get it. But the people who take the time to put a plan together are the ones whose families don't have to scramble later. I just want to make sure you and your family are in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  tanyaOrphan: [
-    { q: `"I don't need a new agent."`, a: `Totally get it. I'm not here to change anything on your policy. Chris Gilley's clients are being taken care of through our office now and I just want to make sure you still have someone in your corner. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'm happy with my policy."`, a: `That's great. I just want to stop by, introduce myself, and make sure everything's still current and working for you and your family. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"What happened to Chris?"`, a: `Chris is no longer servicing policies through our office, so I've been assigned as your new point of contact. I just want to make sure you're taken care of and everything is still in good shape. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  retirement: [
-    { q: `"I'm not interested."`, a: `Fair enough. I just help people make sure their retirement income is protected and working as hard as it can. I want to make sure you're in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have a financial advisor."`, a: `Good, you should. I work alongside advisors all the time. What I focus on is specifically the income protection side, which is a different lane. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'm already set."`, a: `That's great. I just want to make sure you've seen everything that's available so there aren't any gaps. If you're all good, I'll tell you that. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want to move my money."`, a: `Not asking you to move a dime. I just lay out what the options look like so you have the full picture. What you do with it is 100% up to you. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'm still working."`, a: `That's actually the best time to look at this. The earlier you get the plan locked in, the stronger position you're in when the day comes. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  orphanMedicare: [
-    { q: `"I don't need a new agent."`, a: `Totally get it. I'm not here to change anything on your plan. I just want to make sure you still have somebody in your corner looking out for you. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'm happy with what I have."`, a: `That's what I like to hear. I just want to make sure everything's current and nothing's changed that you should know about. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I haven't heard from anyone in a long time."`, a: `I know, and that's on us. That's exactly why I'm reaching out. I want to make sure you're taken care of going forward. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"Who are you?"`, a: `I'm ${ph('Agent Name')} with Key Retirement Solutions. Your previous agent is no longer with us, so I've been assigned as your new point of contact. I just want to make sure everything's still working for you. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  bankersOrphan: [
-    { q: `"I'm happy with my Bankers policy."`, a: `Good to hear. What I find a lot though is that Bankers policies aren't always as competitive as they used to be. I just want to take a look and make sure you're still getting the best value. If you are, I'll tell you that. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'm not interested."`, a: `I hear you. I just specialize in reviewing Bankers Life policies because a lot of people find out they can get better benefits for the same or lower cost. I just want to make sure you're in the best position possible. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want to switch."`, a: `Not asking you to. I just want to lay out what's available so you can see how your current policy stacks up. If Bankers is still the best fit, I'll tell you that. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I haven't heard from Bankers in a while."`, a: `That's actually pretty common, and that's why I'm reaching out. I want to make sure you still have someone looking out for you and your policy is still working the way it should. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  seminarSS: [
-    { q: `"I already got the information I needed."`, a: `Good deal. I just want to make sure all your questions got answered and nothing got missed from the seminar. I want to make sure you're in the best position possible with your Social Security strategy. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I was just curious."`, a: `That's how most people start. And the ones who sit down usually walk away glad they did. There's usually more to the Social Security picture than what we can cover in a seminar. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'm not interested."`, a: `No worries. I just want to make sure you got everything you came for when you signed up for the seminar. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have a financial advisor."`, a: `Good. What I focus on is specifically the Social Security optimization side, which is a little different from what most advisors look at. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ],
-
-  seminarMedicare: [
-    { q: `"I already got the information I needed."`, a: `Good deal. I just want to make sure all your questions got answered and nothing got missed from the seminar. I want to make sure you're in the best position possible with your Medicare. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I was just curious."`, a: `That's how most people start. And the ones who sit down usually walk away glad they did. There's usually more to it than what we can cover in a seminar. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I'm not interested."`, a: `No worries. I just want to make sure you got everything you came for when you signed up for the seminar. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I already have Medicare."`, a: `I'd be worried if you didn't! That's actually why I'm following up. Most people who come to the seminars find out there's at least one thing they didn't know about. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` },
-    { q: `"I don't want you coming to my house."`, a: `No problem. I can meet you at my office or a coffee shop, whatever's easiest. I'll be in your area in ${ph('City')} next week. Do mornings or afternoons work better?` }
-  ]
-};
-
-let objCounter = 0;
-
-const buildObjections = (list) => {
-  let html = `<div class="objections-section"><div class="objections-header">Objection handlers</div>`;
-  html += `<div class="objection-reminder"><div class="objection-reminder-icon">&#8617;</div>Always circle back to the date and time. Every response should end with the assumptive close: "I'll be in your area in [City] next week. Do mornings or afternoons work better?"</div>`;
-  list.forEach((o) => {
-    const id = objCounter++;
-    html += `<div class="objection-item"><div class="objection-q" onclick="toggleObj(${id})"><span>${o.q}</span><span class="chevron" id="chev-${id}">&#9660;</span></div><div class="objection-a" id="obj-${id}">${o.a}</div></div>`;
-  });
-  html += `</div>`;
-  return html;
-};
-
-const pages = {
-  'aff-eagles': {
-    badge: 'Affinity',
-    title: 'Eagles approved phone script',
-    subtitle: 'Use for: Eagles members',
-    context: 'American Senior Benefits and Eagles national partnership. Use the approved wording below, including the webinar consideration when a member is not comfortable with an immediate face to face.',
-    scripts: [{ label: 'Eagles approved phone script', text: `Hey (First Name). This is ____________ with American Senior Benefits. How are you this morning/afternoon?<br><br>
-I am calling to introduce that American Senior Benefits is a new partner with the Eagles nationally and because of this partnership we are reaching out to introduce ourselves and schedule a free financial consultation.<br><br>
-American Senior Benefits specializes in helping Eagles members with all areas of retirement planning from their health to their wealth. I’m going to be in your neighborhood on ______________, and was wondering if mornings or afternoons were better to catch you at home for 30 minutes to just stop by and introduce myself and the services available to you now through this partnership. <em>{default to webinar consideration if member is not comfortable with immediate face to face}</em><br><br>
-Are you married by chance? Will your spouse be available at that time as well?` }],
-    objections: null
-  },
-  'med-standard': {
-    badge: 'Medicare',
-    title: 'Medicare -- standard',
-    subtitle: 'Use for: Google Medicare, AIL Medicare, Integrity Medicare, HSN, Caboom, Live Leads, Google Disability',
-    context: 'These leads requested Medicare information. Lead with the idea that you have something ready for them.',
-    leadTypes: ['Google - Medicare', 'AIL - Medicare', 'Integrity - Medicare', 'HSN - Medicare', 'Caboom Leads - Medicare', 'Live Leads - Medicare', 'Google - Disability', 'Data'],
-    scripts: [{ label: 'Standard Medicare opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because I have your updated Medicare information here in my office. I wanted to let you know it was ready for delivery and I needed to get yours out to you. I'm actually going to be out near you in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'medicare'
-  },
-  'med-t65': {
-    badge: 'Medicare',
-    title: 'Medicare -- T65 (turning 65)',
-    subtitle: 'Use for: People approaching their 65th birthday who are new to Medicare',
-    context: 'These leads are turning 65 and need to understand their Medicare options for the first time. This is an educational conversation. Lead with the idea that you help people navigate the transition so they don\'t miss important deadlines or make costly mistakes.',
-    leadTypes: ['Filter by Date of Birth (turning 65)'],
-    scripts: [{ label: 'T65 opener', text: `Hi, is ${ph('First Name')} available? ... Hey ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call about your Medicare information for your big birthday coming up in ${ph('Birthday Month')}. Wanted to let you know, we had your information in our office. It was ready for delivery and I needed to get yours out to you. I wanted to see if the morning or afternoon would be a better time to bring that by.` }],
-    objections: 't65'
-  },
-  'med-rate': {
-    badge: 'Medicare',
-    title: 'Medicare -- rate reduction',
-    subtitle: 'Use interchangeably with the standard Medicare script for the same lead types',
-    context: 'Use this version when you know or can reference their current carrier. Works especially well as an alternate opener.',
-    leadTypes: ['Google - Medicare', 'AIL - Medicare', 'Integrity - Medicare', 'HSN - Medicare', 'Caboom Leads - Medicare', 'Live Leads - Medicare', 'Google - Disability', 'Data'],
-    scripts: [{ label: 'Rate reduction opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call about your Medicare plan through ${ph('Carrier')}. I wanted to let you know that due to the changes in Medicare, I need to review those with you to see if I can qualify you for a rate reduction on your plan. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better to bring that by.` }],
-    objections: 'medicareRate'
-  },
-  'med-datacapture': {
-    badge: 'Medicare',
-    title: 'Data capture',
-    subtitle: 'Use for: Data Capture leads where carrier is known',
-    context: 'You already know their Medicare carrier. Lead directly with their plan and position the call as a rate review. Same structure as the rate reduction script.',
-    leadTypes: ['Medicare Carrier is not empty'],
-    scripts: [{ label: 'Data capture opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call about your ${ph('Carrier')} Medicare plan. Due to the changes in Medicare, I needed to review those with you to see if I can qualify you for a rate reduction on your plan. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'medicareRate'
-  },
-  'med-uhcgroup': {
-    badge: 'Medicare',
-    title: 'UHC group -- Medicare (turning 65)',
-    subtitle: 'Use for: UHC Group Medicare leads',
-    context: 'These people are currently on a UnitedHealthcare employer group plan and are approaching Medicare eligibility. They need to understand their transition options before their deadline.',
-    leadTypes: ['UHC Group - Medicare'],
-    scripts: [{ label: 'UHC group opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because I have your updated Medicare information here in my office. I wanted to let you know that based on your current UnitedHealthcare group plan, there are some important changes coming up as you transition to Medicare that I need to go over with you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'uhcGroup'
-  },
-  'med-uhcclosed': {
-    badge: 'Medicare',
-    title: 'UHC closed lost -- Medicare',
-    subtitle: 'Use for: UHC Closed Lost Medicare leads',
-    context: 'These leads requested UnitedHealthcare Medicare information in the past but went cold. Re-engage by acknowledging their prior interest and offering updated info.',
-    leadTypes: ['UHC Closed Lost - Medicare'],
-    scripts: [{ label: 'UHC closed lost opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because a while back you had reached out about a UnitedHealthcare Medicare plan and I wanted to make sure we got that taken care of for you. I have your updated Medicare information here in my office and I needed to get it out to you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'uhcClosed'
-  },
-  'med-wellcare': {
-    badge: 'Medicare',
-    title: 'Wellcare leads -- Medicare',
-    subtitle: 'Use for: Wellcare Leads Medicare',
-    context: 'These leads requested information on a Wellcare Medicare plan. Re-engage by acknowledging their prior interest and presenting broader Medicare options.',
-    leadTypes: ['Wellcare Leads - Medicare'],
-    scripts: [{ label: 'Wellcare leads opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because a while back you had reached out about a Wellcare Medicare plan and I wanted to make sure we got that taken care of for you. I have your updated Medicare information here in my office and I needed to get it out to you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'wellcare'
-  },
-  'med-irmaa': {
-    badge: 'Retirement planning',
-    title: 'IRMAA leads',
-    subtitle: 'Use for: IRMAA Leads -- Retirement Planning',
-    context: 'These leads specifically requested information about IRMAA -- the income-related surcharge added to Medicare premiums. Lead with the surcharge reduction angle.',
-    leadTypes: ['IRMAA Leads - Retirement Planning'],
-    scripts: [{ label: 'IRMAA opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because you had reached out about IRMAA -- that's the additional surcharge that gets added on top of your Medicare premium based on your income. I have some information here in my office on strategies we use to help people reduce or potentially eliminate that surcharge and I needed to get it out to you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'irmaa'
-  },
-  'aff-amlegwellcare': {
-    badge: 'Affinity',
-    title: 'Affinity -- AmLeg Wellcare',
-    subtitle: 'Use for: Affinity - AmLeg - Wellcare leads',
-    context: 'These are American Legion members known to have a Wellcare drug plan. Introduce as American Senior Benefits, reference the Legion partnership, and position the call as a complimentary member benefit review.',
-    leadTypes: ['Affinity - AmLeg - Wellcare'],
-    scripts: [{ label: 'AmLeg Wellcare opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with American Senior Benefits. I was giving you a call because American Senior Benefits is a national partner of the American Legion and as a member one of your benefits is a complimentary review of your Medicare drug plan. We have you on record as having a Wellcare drug plan and I wanted to reach out to make sure we got that review taken care of for you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'affinityWellcare'
-  },
-  'aff-requested': {
-    badge: 'Affinity',
-    title: 'Affinity -- requested info',
-    subtitle: 'Use for: AmLeg Medicare, AmLeg LTC, SUAA Retirement, SUAA LTC, Elks LTC',
-    context: 'These leads came through their group membership and specifically requested information. Always name the group and reference the American Senior Benefits partnership.',
-    leadTypes: ['Affinity - AmLeg - LTC', 'Affinity - SUAA - Retirement Planning', 'Affinity - SUAA - LTC', 'Affinity - Eagles - LTC', 'Affinity - Amvets - LTC', 'Affinity - Elks - LTC'],
-    scripts: [{ label: 'Affinity requested info opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because through your ${ph('Group Name')} membership, you had reached out to American Senior Benefits requesting information on ${ph('Product')}. American Senior Benefits is a national partner of ${ph('Group Name')} and it's our job to make sure we get that information out to you. I have it here in my office and I'm going to be in your area in ${ph('City')} next week -- wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'affinityRequested'
-  },
-  'aff-cold': {
-    badge: 'Affinity',
-    title: 'Affinity -- cold list',
-    subtitle: 'Use for: Eagles List, Amvets List',
-    context: 'These leads did not request information -- they were provided as a member list. Lead with the group partnership and the benefits available to members.',
-    leadTypes: ['Affinity - Eagles List', 'Affinity - Amvets List'],
-    scripts: [{ label: 'Affinity cold list opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because American Senior Benefits is a national partner of ${ph('Group Name')} and as a member we wanted to make sure you were aware of the benefits available to you. I have some information here in my office specifically for ${ph('Group Name')} members and I needed to get it out to you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'affinityCold'
-  },
-  'ltc-affinity': {
-    badge: 'Long term care',
-    title: 'LTC -- affinity groups',
-    subtitle: 'Use for: AmLeg LTC, SUAA LTC, Eagles LTC, Amvets LTC, Elks LTC',
-    context: 'All LTC affinity leads requested information through their group membership. Use the affinity requested info script and drop in the group name.',
-    leadTypes: ['Affinity - AmLeg - LTC', 'Affinity - SUAA - LTC', 'Affinity - Eagles - LTC', 'Affinity - Amvets - LTC', 'Affinity - Elks - LTC'],
-    scripts: [{ label: 'LTC affinity opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because through your ${ph('Group Name')} membership, you had reached out to American Senior Benefits requesting information on long term care. I have that information here in my office and I needed to get it out to you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'ltc'
-  },
-  'fe-standard': {
-    badge: 'Final expense',
-    title: 'Final expense -- standard',
-    subtitle: 'Use for: ASB Final Expense, Banner Ads Final Expense, Google SS Survivor, Tanya Gilley Leads',
-    context: 'These leads requested information on life insurance. Avoid using the term "final expense" on the call -- lead with protecting their family.',
-    leadTypes: ['ASB - Final Expense', 'Banner Ads - Final Expense', 'Google - SS Survivor - FE', 'Tanya Gilley Leads - Final Expense'],
-    scripts: [{ label: 'Final expense opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because you had reached out requesting information on life insurance to protect your family. I have that information here in my office and I needed to get it out to you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'finalExpense'
-  },
-  'fe-tanya': {
-    badge: 'Final expense',
-    title: 'Tanya Gilley orphan',
-    subtitle: 'Use for: Tanya Gilley Orphan leads only',
-    context: 'These were active clients of agent Chris Gilley who purchased a life insurance policy. Introduce yourself as their new point of contact -- warm and service-oriented tone.',
-    leadTypes: ['Tanya Gilley Orphan'],
-    scripts: [{ label: 'Tanya Gilley orphan opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because you have a life insurance policy through our office that was previously serviced by Chris Gilley. I just wanted to reach out, introduce myself as your new point of contact, and make sure everything is still working for you and your family. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for me to stop by.` }],
-    objections: 'tanyaOrphan'
-  },
-  'ret-standard': {
-    badge: 'Retirement planning',
-    title: 'Retirement planning -- standard',
-    subtitle: 'Use for: Google Retirement, SUAA Retirement Planning',
-    context: 'These leads requested retirement planning information. Note: SUAA Retirement leads should also reference the group partnership using the Affinity Requested Info script.',
-    leadTypes: ['Google - Retirement', 'Affinity - SUAA - Retirement Planning'],
-    scripts: [{ label: 'Retirement planning opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because you had reached out requesting information on retirement planning. I have that information here in my office and I needed to get it out to you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'retirement'
-  },
-  'orp-medicare': {
-    badge: 'Orphan',
-    title: 'Orphan -- Medicare',
-    subtitle: 'Use for: Orphan leads with a Medicare plan',
-    context: 'These are existing clients whose agent left the company. They have an active Medicare plan. Introduce yourself as their new point of contact -- warm and service-oriented tone.',
-    leadTypes: ['Orphan'],
-    scripts: [{ label: 'Orphan Medicare opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because you have a Medicare plan through our office and the agent who had been working with you is no longer with us. I just wanted to reach out, introduce myself as your new point of contact, and make sure everything is still working for you. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for me to stop by.` }],
-    objections: 'orphanMedicare'
-  },
-  'orp-bankers': {
-    badge: 'Orphan',
-    title: "Banker's orphan",
-    subtitle: "Use for: Banker's Orphan leads",
-    context: "These leads previously worked with Bankers Life. Lead with the value of a policy review -- Bankers policies are often not competitive and you can usually find them better benefits.",
-    leadTypes: ["Banker's Orphan"],
-    scripts: [{ label: "Banker's orphan opener", text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because I understand you had worked with Bankers Life in the past. We specialize in reviewing those policies because oftentimes people find that they are not as competitive as they once were and we can usually get them better benefits for the same or lower cost. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for you to bring that by.` }],
-    objections: 'bankersOrphan'
-  },
-  'sem-ss': {
-    badge: 'Seminar',
-    title: 'SS seminar follow-up',
-    subtitle: 'Use for: SS Seminar leads',
-    context: 'These leads signed up for a Social Security seminar. A different agent is following up -- keep the tone warm and informational.',
-    leadTypes: ['SS Seminar'],
-    scripts: [{ label: 'SS seminar opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because you had signed up for one of our Social Security seminars a while back and I wanted to make sure we got you the information you were looking for. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for me to stop by.` }],
-    objections: 'seminarSS'
-  },
-  'sem-medicare': {
-    badge: 'Seminar',
-    title: 'Medicare seminar follow-up',
-    subtitle: 'Use for: Medicare Seminar leads',
-    context: 'These leads signed up for a Medicare seminar. A different agent is following up -- keep the tone warm and informational.',
-    leadTypes: ['Medicare Seminar'],
-    scripts: [{ label: 'Medicare seminar opener', text: `Hi, is this ${ph('First Name')}? ... Hi ${ph('First Name')}, this is ${ph('Agent Name')} with Key Retirement Solutions. I was giving you a call because you had signed up for one of our Medicare seminars a while back and I wanted to make sure we got you the information you were looking for. I'm going to be in your area in ${ph('City')} next week and wanted to see if the morning or afternoon would work better for me to stop by.` }],
-    objections: 'seminarMedicare'
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: "Wellcare Leads", q: "", product: "All", textOnly: false, open: 0 };
   }
-};
 
-function toggleObj(i) {
-  const el = document.getElementById('obj-' + i);
-  const chev = document.getElementById('chev-' + i);
-  if (el && chev) {
-    el.classList.toggle('open');
-    chev.classList.toggle('open');
+  data() {
+    if (this._d) return this._d;
+    const L = (name, group, product, types, count, t, script, what, owner, alt, warn) => ({ name, group, product, types, count, t, script, what, owner: owner || "", alt: alt || "", warn: warn || "" });
+    const lists = [
+      L("Data", "Purchased data", "Medicare", ["Data"], 314508, "No", "medStd", "Bought data. Most are tagged “mojo import” (added April 2025). Cold: they never asked to hear from us.", "", "Medicare rate reduction, if you know their carrier.", "Cold Medicare data. Check with Ryan that Medicare calls to this list are OK under CMS rules."),
+      L("Data - July Birthday", "Purchased data", "Medicare", ["Data - July Bday"], 33742, "No", "medStd", "Bought data with July birthdays. Cold.", "", "", "Cold Medicare data. Check with Ryan that Medicare calls to this list are OK under CMS rules."),
+      L("InfoFree Medicare", "Purchased data", "Medicare", ["Medicare"], 32895, "No", "medStd", "Bought from Infofree.com, added January 2025. Notion calls it about 90% accurate. Cold.", "", "", "Cold Medicare data. Check with Ryan that Medicare calls to this list are OK under CMS rules."),
+      L("Aged Internet Leads (Fire Data)", "Purchased data", "Medicare", ["AIL - Medicare"], 19660, "Yes", "medStd", "Old internet leads bought from Fire Data. Treat them like data: cold and not very reliable.", "", "", "Old leads, so treat them as cold. Check with Ryan that Medicare calls to this list are OK under CMS rules."),
+      L("Annuity Owner List", "Purchased data", "Retirement/Annuity", ["All Areas"], 11559, "Not listed", "dAnnuity", "A bought list of people who own annuities in the Chicagoland area. They didn't ask us for anything."),
+      L("Data Cap", "Agent data capture", "Medicare", ["Data Cap - UnitedHealthcare,AARP", "Data Cap - BCBS", "Data Cap - Medicare", "Data Cap - Aetna", "Data Cap - Humana", "Data Cap - Cigna", "Data Cap", "Data Cap - Ace", "Data Cap - Mutual of Omaha", "Data Cap - Physicians Mutual", "Data Cap - Zing"], 14144, "Not listed", "dataCap", "An agent learned their Medicare carrier on an earlier call. It's in the Medicare Carrier field. Where the lead first came from isn't recorded."),
+      L("Live Leads (Fire Data)", "Lead vendor", "Medicare", ["Live Leads - Medicare"], 244, "Yes", "medStd", "Bought from Fire Data. People who asked for information on Medicare."),
+      L("ASB Final Expense", "Lead vendor", "Final Expense", ["ASB - Final Expense"], 164, "Yes", "fe", "ASB final expense leads."),
+      L("Caboom Leads", "Lead vendor", "Medicare", ["Caboom Lead - Medicare", "Caboom Leads - Medicare"], 94, "Yes", "medStd", "Caboom vendor leads."),
+      L("Linkserve", "Lead vendor", "Med Supp · Medicare · Life", ["Linkserve-datacap-medsupp", "Linkserve-Datacap-Medsupp", "Linkserve-datacap-t65", "Linkserve-Datacap-t65", "Linkserve-datacap-life", "Linkserve-Datacap-life", "Linkserve-Datacap-Life"], 348, "Not listed", "medRate", "Real leads, not bought data: Linkserve surveyed these people over the phone. Three kinds: Med Supp, turning 65 and life.", "", "T65 script for the t65 ones. Final expense script for the life ones."),
+      L("Integrity", "Carrier/agency leads", "Medicare", ["Integrity - Medicare", "Integrity Preferred"], 1417, "Yes", "medStd", "Bought through the Integrity lead center."),
+      L("Wellcare Leads", "Carrier/agency leads", "Medicare", ["Wellcare Leads - Medicare"], 1041, "Yes", "wellcare", "People who asked for information on a Wellcare Medicare plan."),
+      L("UHC Closed Lost", "Carrier/agency leads", "Medicare", ["UHC Closed Lost - Medicare"], 167, "Yes", "uhcClosed", "Asked UnitedHealthcare for Medicare information, but UHC couldn't close them."),
+      L("Banner Ads - Final Expense", "Web ad", "Final Expense", ["Banner Ads - Final Expense"], 70, "Yes", "fe", "Clicked a banner ad about final expense."),
+      L("Eagles", "Affinity list", "Unknown", ["Affinity - Eagles List", "Eagles"], 4304, "Yes", "eagles", "Eagles member list. Cold: they're members, but they didn't ask for anything.", "", "", "Use the approved Eagles wording exactly. If they push back, use the Affinity cold list answers."),
+      L("AmVets", "Affinity list", "Retirement/Annuity", ["Affinity - Amvets List"], 3547, "Yes", "affCold", "AmVets members who said we could call them about a retirement consultation."),
+      L("SUAA - LTC", "Affinity list", "LTC", ["Affinity - SUAA  - LTC", "Affinity - SUAA - LTC"], 339, "Yes", "ltc", "SUAA members (state university annuity association) who asked for long-term care information.", "", "", "One GHL value has two spaces before the second dash. Copy it exactly."),
+      L("American Legion - Wellcare", "Affinity list", "Medicare", ["Affinity - AmLeg - Wellcare"], 311, "Not listed", "amleg", "American Legion members we have on record with a Wellcare drug plan.", "", "", "Wellcare approved this script. Read it word for word."),
+      L("Affinity (other)", "Affinity list", "Unknown", ["Affinity"], 159, "Not listed", "ask", "Affinity leads with no group named. Ask Ryan which group before calling."),
+      L("Orphan", "Orphan/Former client", "Unknown", ["Orphan"], 322, "Yes", "orphan", "Clients whose agent is no longer here. Which company isn't recorded."),
+    ];
+    const S = (name, badge, note, opener, obj) => ({ name, badge, note, opener, obj: obj || [] });
+    const home = ["I don't want you coming to my house.", "No problem. I can meet you at my office or a coffee shop, whatever's easiest."];
+    const rateObj = [
+      ["I'm not interested.", "I hear you. I'm just checking to see if the recent changes to Medicare qualify you for a lower rate on your [Carrier] plan. If they don't, I'll let you know."],
+      ["My rate is fine.", "That's good to hear. What I find though is that a lot of people don't realize their rate has gone up or that they're now eligible for a better option. I just want to make sure you're not paying more than you need to."],
+      ["I already had someone review my plan.", "Good. When was the last time? Things change every year with Medicare and what wasn't available before might be now. I just want to make sure you're still in the best position."],
+      ["I don't want to switch.", "Not asking you to switch anything. I'm just checking to see if you qualify for a reduction on what you already have. If your plan is the best deal, I'll tell you that."],
+      ["What changes are you talking about?", "Great question. Medicare carriers adjust their rates and benefits every year. What I do is compare your current plan against everything that's available now to make sure you're still getting the best deal."],
+      home
+    ];
+    const affColdObj = [
+      ["I'm not interested.", "I hear you. As a partner of [Group Name] I just make sure every member knows what's available to them. I want to make sure you're in the best position possible."],
+      ["How did you get my information?", "Great question. American Senior Benefits is a national partner of [Group Name]. As a member, you have access to some benefits that a lot of people don't know about. I just want to make sure you're aware of them."],
+      ["I already have coverage.", "Good. I just want to make sure you're getting the best rates available specifically through your [Group Name] membership. A lot of members find out they have better options."],
+      ["I never requested anything.", "You're right, and I appreciate you taking my call. American Senior Benefits is a national partner of [Group Name] and part of what we do is reach out to members to make sure they know about the benefits available to them."],
+      home
+    ];
+    const retObj = [
+      ["I'm not interested.", "Fair enough. I just help people make sure their retirement income is protected and working as hard as it can. I want to make sure you're in the best position possible."],
+      ["I already have a financial advisor.", "Good, you should. I work alongside advisors all the time. What I focus on is specifically the income protection side, which is a different lane."],
+      ["I'm already set.", "That's great. I just want to make sure you've seen everything that's available so there aren't any gaps. If you're all good, I'll tell you that."],
+      ["I don't want to move my money.", "Not asking you to move a dime. I just lay out what the options look like so you have the full picture. What you do with it is 100% up to you."],
+      ["I'm still working.", "That's actually the best time to look at this. The earlier you get the plan locked in, the stronger position you're in when the day comes."],
+      home
+    ];
+    const scripts = {
+      medStd: S("Medicare standard", "Old playbook", "They asked for Medicare information, or they're on Medicare data. Lead with having something ready for them.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call because I have your updated Medicare information here in my office. I wanted to let you know it was ready for delivery and I needed to get yours out to you. I'm actually going to be out near you in [City] next week and wanted to see if the morning or afternoon would work better for you to bring that by.", [
+        ["I'm not interested.", "Totally fair. I'm not calling to sell you anything today. I just review people's Medicare options to make sure they're not overpaying. I want to make sure you're in the best position possible."],
+        ["What is this about?", "Good question. I work with all the top Medicare carriers in the state, so I help people make sure they're seeing everything available to them."],
+        ["I already have Medicare.", "I'd be worried if you didn't! That's actually why I'm calling. Most people I sit down with find out they're either paying too much or missing benefits they qualify for."],
+        ["I have [Carrier] and I'm happy.", "That's great, and I actually work with [Carrier]. Here's the thing though, all these plans cover the same things. The only difference is what you're paying. Let me show you a side-by-side so you know for sure."],
+        ["I don't want to switch.", "Not asking you to. If we sit down and your current plan is the best deal, I'll tell you that. But if there's money on the table, you'd want to know, right?"],
+        home,
+        ["I have a supplement already.", "Perfect. Most people I work with do. I just run a quick comparison to make sure you're getting the best rate on what you already have."]]),
+      medRate: S("Medicare rate reduction", "Old playbook", "Use it when you know their carrier.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call about your Medicare plan through [Carrier]. I wanted to let you know that due to the changes in Medicare, I need to review those with you to see if I can qualify you for a rate reduction on your plan. I'm going to be in your area in [City] next week and wanted to see if the morning or afternoon would work better to bring that by.", rateObj),
+      dataCap: S("Data capture", "Old playbook", "You already know their carrier. It's in the Medicare Carrier field. Call one carrier at a time.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call about your [Carrier] Medicare plan. Due to the changes in Medicare, I needed to review those with you to see if I can qualify you for a rate reduction on your plan. I'm going to be in your area in [City] next week and wanted to see if the morning or afternoon would work better for you to bring that by.", rateObj),
+      t65: S("T65 (turning 65)", "Old playbook", "An educational call. Help them get the deadlines right and avoid costly mistakes.",
+        "Hi, is [First Name] available? ... Hey [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call about your Medicare information for your big birthday coming up in [Birthday Month]. Wanted to let you know, we had your information in our office. It was ready for delivery and I needed to get yours out to you. I wanted to see if the morning or afternoon would be a better time to bring that by.", [
+        ["I'm not interested.", "Totally fair. I'm not calling to sell you anything. I just help people who are coming up on 65 make sure they understand their Medicare options before their enrollment window opens. I want to make sure you're in the best position possible."],
+        ["I'm not turning 65 for a while.", "That's actually the best time to start looking at this. Most people wish they'd started sooner because there are some deadlines that can cost you if you miss them. I just want to make sure you're set up right before anything kicks in."],
+        ["I'll just stay on my employer plan.", "You might be able to, and that could be the right move. But there are some things you'll want to know about how your employer plan works alongside Medicare once you turn 65. I just want to make sure you have the full picture so there aren't any surprises."],
+        ["I don't know anything about Medicare.", "That's exactly why I'm calling. Most people turning 65 have a lot of questions and there's a lot of confusing information out there. I break it all down so it actually makes sense."],
+        ["My spouse handles all of that.", "Perfect. Let's find a time that works for both of you. This is something you'll both want to hear."],
+        ["I already have someone helping me.", "Good. I just want to make sure you've seen all the options. I work with all the top carriers in the state, so I can show you a side-by-side. If you're already in the best spot, I'll tell you that."],
+        home]),
+      uhcClosed: S("UHC closed lost", "Old playbook", "They asked about UHC Medicare before and went cold. Mention that they reached out.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call because a while back you had reached out about a UnitedHealthcare Medicare plan and I wanted to make sure we got that taken care of for you. I have your updated Medicare information here in my office and I needed to get it out to you. I'm going to be in your area in [City] next week and wanted to see if the morning or afternoon would work better for you to bring that by.", [
+        ["I'm not interested.", "Totally fair. I'm just circling back because you'd reached out about UHC Medicare before and I want to make sure we got that taken care of for you."],
+        ["I already took care of it.", "Good to hear. I just want to make sure what you ended up with is still the best fit. Things change year to year and it's worth a quick look."],
+        ["That was a long time ago.", "I know, and I apologize for the delay. The good news is the information I have for you is completely up to date. I just want to make sure you're in the best position possible."],
+        ["I went with a different plan.", "No problem at all. I just want to make sure what you're on is still the best deal. I work with all the carriers so I can do a quick comparison."],
+        home]),
+      wellcare: S("Wellcare leads", "Old playbook", "They asked about a Wellcare Medicare plan. Mention that, then open up to all their options.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call because a while back you had reached out about a Wellcare Medicare plan and I wanted to make sure we got that taken care of for you. I have your updated Medicare information here in my office and I needed to get it out to you. I'm going to be in your area in [City] next week and wanted to see if the morning or afternoon would work better for you to bring that by.", [
+        ["I'm not interested.", "I hear you. I'm just following up because you'd reached out about Wellcare Medicare and I want to make sure we got that taken care of."],
+        ["I already have a Wellcare plan.", "Good. That's actually one of the carriers I work with. I just want to make sure you're still on the best version of that plan and not missing anything."],
+        ["I went with something else.", "No problem. I just want to make sure what you ended up with is still working for you. I work with all the carriers so I can run a quick comparison."],
+        ["That was a long time ago.", "I know, and I appreciate your patience. The information I have for you is completely current. I just want to make sure you're in the best position possible."],
+        home]),
+      eagles: S("Eagles (approved)", "Approved", "American Senior Benefits and Eagles national partnership. Read it word for word. If they don't want a visit right away, offer a webinar. Ask about a spouse.",
+        "Hey (First Name). This is (Agent Name) with American Senior Benefits. How are you this morning/afternoon? I am calling to introduce that American Senior Benefits is a new partner with the Eagles nationally and because of this partnership we are reaching out to introduce ourselves and schedule a free financial consultation. American Senior Benefits specializes in helping Eagles members with all areas of retirement planning from their health to their wealth. I'm going to be in your neighborhood on (Day), and was wondering if mornings or afternoons were better to catch you at home for 30 minutes to just stop by and introduce myself and the services available to you now through this partnership. Are you married by chance? Will your spouse be available at that time as well?", affColdObj),
+      amleg: S("American Legion Wellcare (approved)", "Approved", "Approved by Wellcare. Read it word for word. The objection answers below come from the old playbook. Ryan hasn't confirmed them for this script yet.",
+        "Hey (client first name), this is (agent name) with American Senior Benefits. I'm calling on behalf of WellCare and their partnership with The American Legion regarding the upcoming changes to your plan. Have you received your ANOC (annual notice of change) letter yet? No problem, I'll be in the area tomorrow to discuss the changes that impact your plan. Are you still located at (insert address). Great, do mornings or afternoons work better for you?", [
+        ["I'm not interested.", "I hear you. As a Legion member, this is actually one of your benefits through the American Senior Benefits partnership. I just want to make sure your drug plan is still the best fit for you."],
+        ["My drug plan is fine.", "Good to hear. What I see a lot though is that drug formularies change every year, and sometimes what was the best plan last year isn't anymore. I just want to make sure you're still in the best position."],
+        ["How did you get my information?", "Great question. American Senior Benefits is a national partner of the American Legion, and as a member this review is actually a benefit available to you."],
+        ["I already had my plan reviewed.", "Good. When was the last time? Formularies and pricing change every year. I just want to make sure you're still getting the best deal as a Legion member."],
+        home]),
+      affCold: S("Affinity cold list", "Old playbook", "They didn't ask for anything. They came on a member list. Lead with the partnership and member benefits.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call because American Senior Benefits is a national partner of [Group Name] and as a member we wanted to make sure you were aware of the benefits available to you. I have some information here in my office specifically for [Group Name] members and I needed to get it out to you. I'm going to be in your area in [City] next week and wanted to see if the morning or afternoon would work better for you to bring that by.", affColdObj),
+      ltc: S("LTC affinity", "Old playbook", "They asked their group for long-term care information. Name the group.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call because through your [Group Name] membership, you had reached out to American Senior Benefits requesting information on long term care. I have that information here in my office and I needed to get it out to you. I'm going to be in your area in [City] next week and wanted to see if the morning or afternoon would work better for you to bring that by.", [
+        ["I'm not interested.", "I hear you. As part of your [Group Name] membership this is actually included as an educational benefit. I just want to make sure you know what's available to you."],
+        ["I already have long-term care coverage.", "Good. You're ahead of most people. What I see a lot though is policies where the cost has gone up or the benefits have quietly changed. Let me take a quick look and make sure everything still lines up for you."],
+        ["That's too expensive.", "I hear that a lot, and most people are surprised at what the options actually look like once we sit down. Let me show you what's out there. If it doesn't make sense, no hard feelings."],
+        ["I'll just pay out of pocket.", "A lot of people say that. What I like to do is just lay out what a year of care actually costs so you can see the full picture. Then it's your call."],
+        ["My kids will take care of me.", "That's great that you have that kind of family. What most people realize is that having a plan actually takes the weight off their kids instead of putting it on them. I just want to make sure you're in the best position possible."],
+        home]),
+      fe: S("Final expense standard", "Old playbook", "Don't say “final expense” on the call. Lead with protecting their family.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call because you had reached out requesting information on life insurance to protect your family. I have that information here in my office and I needed to get it out to you. I'm going to be in your area in [City] next week and wanted to see if the morning or afternoon would work better for you to bring that by.", [
+        ["I'm not interested.", "I get it. I'm just getting the information out to people who requested it. I want to make sure you and your family are in the best position possible."],
+        ["I already have life insurance.", "Good, that puts you ahead. What I run into a lot is people who have coverage but it's either not enough or they're paying more than they need to. Let me take a look and make sure everything still lines up."],
+        ["My spouse handles all of that.", "Perfect. Let's find a time that works for both of you."],
+        ["I can't afford it.", "I hear that. Most people are surprised at how affordable the options actually are. Some plans run just a couple bucks a day. Let me show you and you can decide if it makes sense."],
+        ["I don't want to think about that.", "Nobody does, I get it. But the people who take the time to put a plan together are the ones whose families don't have to scramble later. I just want to make sure you and your family are in the best position possible."],
+        home]),
+      orphan: S("Orphan Medicare", "Old playbook", "Their agent left. You're their new point of contact. Keep it warm and focused on service.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I was giving you a call because you have a Medicare plan through our office and the agent who had been working with you is no longer with us. I just wanted to reach out, introduce myself as your new point of contact, and make sure everything is still working for you. I'm going to be in your area in [City] next week and wanted to see if the morning or afternoon would work better for me to stop by.", [
+        ["I don't need a new agent.", "Totally get it. I'm not here to change anything on your plan. I just want to make sure you still have somebody in your corner looking out for you."],
+        ["I'm happy with what I have.", "That's what I like to hear. I just want to make sure everything's current and nothing's changed that you should know about."],
+        ["I haven't heard from anyone in a long time.", "I know, and that's on us. That's exactly why I'm reaching out. I want to make sure you're taken care of going forward."],
+        ["Who are you?", "I'm [Agent Name] with Key Retirement Solutions. Your previous agent is no longer with us, so I've been assigned as your new point of contact. I just want to make sure everything's still working for you."],
+        home]),
+      dAnnuity: S("Annuity owner", "Draft for Ryan's review", "New wording. They own an annuity but didn't ask us for anything. The last answers below come from the old playbook's Retirement planning script.",
+        "Hi, is this [First Name]? ... Hi [First Name], this is [Agent Name] with Key Retirement Solutions. I help people here in the Chicagoland area who already own an annuity make sure it's still doing what they bought it to do. A lot of folks haven't had theirs looked at in years. I'm going to be in your area in [City] next week and wanted to see if the morning or afternoon would work better for a quick review.", [
+        ["I'm happy with my annuity.", "Good. I'm not asking you to change anything. I'll just walk you through what you have so you know exactly where you stand."],
+        ["How did you get my number?", "We work from a list of people in the area who own annuities. If you'd rather not hear from us, I'll make a note right now. (If they say so, set DND.)"],
+        ["I have a financial advisor.", "Good, you should. I'm happy to work alongside them. This is just a second set of eyes."]].concat(retObj.slice(2))),
+      ask: S("Ask Ryan first", "No script yet", "There's no script for this list yet. Ask Ryan which product it is and which script to use.", "", []),
+    };
+    this._d = { lists, scripts };
+    return this._d;
+  }
+
+  renderVals() {
+    const accent = this.props.accent ?? "#1F4FB8";
+    const { lists, scripts } = this.data();
+    const st = this.state;
+    const fmt = (n) => n.toLocaleString("en-US");
+    const tInfo = (t) => {
+      if (t === "Yes") return { short: "Text", long: "Yes, call or text", bg: "#E3F1EE", fg: "#0B5A52" };
+      if (t === "No") return { short: "Call", long: "No. Calls only", bg: "#FCE9DA", fg: "#8A3B00" };
+      
+      return { short: "Ask", long: "Not set. Ask Ryan", bg: "#EEF1F5", fg: "#3A4350" };
+    };
+
+    const productOf = (l) => {
+      const p = l.product;
+      if (p.indexOf("Medicare") === 0 || p === "Med Supp") return "Medicare";
+      if (p === "Final Expense") return "Final expense";
+      if (p === "LTC") return "LTC";
+      if (p === "Retirement/Annuity") return "Retirement";
+      return "Other";
+    };
+    const chipNames = ["All", "Medicare", "Final expense", "LTC", "Retirement", "Other"];
+    const chips = chipNames.map((c) => {
+      const on = st.product === c;
+      return {
+        label: c,
+        on: on ? "true" : "false",
+        pick: () => this.setState({ product: c }),
+        style: "font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 6px 12px; border-radius: 999px; cursor: pointer; border: 1px solid " + (on ? accent : "#C9CFD8") + "; background: " + (on ? accent : "#FFFFFF") + "; color: " + (on ? "#FFFFFF" : "#2B323C")
+      };
+    });
+
+    const q = (st.q || "").trim().toLowerCase();
+    const shown = lists.filter((l) => {
+      if (st.product !== "All" && productOf(l) !== st.product) return false;
+      if (!q) return true;
+      const hay = (l.name + " " + l.types.join(" ") + " " + l.owner + " " + l.group).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    const order = [];
+    const byGroup = {};
+    shown.forEach((l) => {
+      if (!byGroup[l.group]) { byGroup[l.group] = []; order.push(l.group); }
+      const cur = l.name === st.sel;
+      const ti = tInfo(l.t);
+      byGroup[l.group].push({
+        name: l.name,
+        product: l.product,
+        count: fmt(l.count),
+        current: cur ? "true" : "false",
+        tShort: ti.short,
+        tStyle: "flex: 0 0 auto; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: " + ti.bg + "; color: " + ti.fg,
+        pick: () => this.setState({ sel: l.name, open: 0 }),
+        style: "width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 16px; min-height: 52px; border: 0; border-left: 4px solid " + (cur ? accent : "transparent") + "; background: " + (cur ? "#E9EEF8" : "#FFFFFF") + "; font: inherit; cursor: pointer; box-sizing: border-box"
+      });
+    });
+    order.sort((a, b) => (a === "Purchased data") - (b === "Purchased data"));
+    const groups = order.map((g) => ({ name: g, items: byGroup[g] }));
+
+    const l = lists.find((x) => x.name === st.sel) || lists[0];
+    const s = scripts[l.script];
+    const ti = tInfo(l.t);
+    const sel = {
+      name: l.name, group: l.group, product: l.product, what: l.what,
+      count: fmt(l.count),
+      owner: l.owner, hasOwner: !!l.owner,
+      alt: l.alt, hasAlt: !!l.alt,
+      warn: l.warn, hasWarn: !!l.warn,
+      tLong: ti.long,
+      tBox: "border-radius: 12px; padding: 14px 16px; background: " + ti.bg + "; color: " + ti.fg
+    };
+
+    const isMed = productOf(l) === "Medicare";
+    const pull = [];
+    pull.push({ field: "Lead List", op: "is", value: l.name, note: "In the Prospecting folder. A lead added today gets this field by 1 AM tonight." });
+    pull.push({ field: "Phone", op: "is", value: "not empty", note: "" });
+    pull.push({ field: "DND", op: "is", value: "off", note: "" });
+    if (l.script === "dataCap") pull.push({ field: "Medicare Carrier", op: "is", value: "one carrier at a time", note: "So you can name their plan on the call." });
+    else if (isMed) pull.push({ field: "Medicare Carrier / Medicare Plan Type", op: "optional", value: "narrow by carrier or plan", note: "" });
+    pull.push({ field: "Tag", op: "is", value: "your area tag", note: "Ask Ryan for the exact tag names." });
+    pull.forEach((p, i) => { p.n = i + 1; p.hasNote = !!p.note; });
+
+    const badgeColors = {
+      "Approved": "background: #DDF0E8; color: #0B5A3A",
+      "Old playbook": "background: #E6ECF8; color: #1A3E8C",
+      "Draft for Ryan's review": "background: #FCE9DA; color: #8A3B00",
+      "No script yet": "background: #EEF1F5; color: #3A4350",
+      "Not a lead": "background: #FBE4E4; color: #8A1C1C"
+    };
+    const scr = {
+      name: s.name, badge: s.badge, note: s.note,
+      badgeStyle: "font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; " + (badgeColors[s.badge] || ""),
+      hasOpener: !!s.opener, hasObj: s.obj.length > 0
+    };
+    const opener = [];
+    if (s.opener) {
+      const parts = s.opener.split(/(\[[^\]]+\]|\((?:First Name|Agent Name|Day|client first name|agent name|insert address)\))/);
+      parts.forEach((t) => {
+        if (!t) return;
+        const ph = /^[\[(]/.test(t) && /(Name|City|Carrier|Month|Product|Referrer|Event|adding|Day|name|address)/.test(t);
+        opener.push({ t, style: ph ? "color: " + accent + "; font-weight: 700; background: #E1E9FA; border-radius: 4px; padding: 0 3px" : "" });
+      });
+    }
+    const objs = s.obj.map((o, i) => {
+      const open = st.open === i;
+      return {
+        q: o[0], a: o[1], open,
+        toggle: () => this.setState({ open: open ? -1 : i }),
+        chev: "display: flex; transition: transform 0.15s; transform: rotate(" + (open ? "180" : "0") + "deg)"
+      };
+    });
+
+    return {
+      accent, chips, groups, sel, scr, opener, objs, pull,
+      q: st.q, textOnly: st.textOnly, noResults: groups.length === 0,
+      close: "I'll be in your area in [City] next week. Do mornings or afternoons work better?",
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      toggleText: () => this.setState({ textOnly: !st.textOnly })
+    };
   }
 }
 
-function show(id) {
-  objCounter = 0;
-  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(el => {
-    if (el.getAttribute('onclick') === `show('${id}')`) el.classList.add('active');
-  });
-  const page = pages[id];
-  if (!page) return;
-  let scriptsHtml = '';
-  page.scripts.forEach(s => {
-    scriptsHtml += `<div class="script-card"><div class="script-label">${s.label}</div><div class="script-text">${s.text}</div></div>`;
-  });
-  let leadTypesHtml = '';
-  if (page.leadTypes && page.leadTypes.length > 0) {
-    leadTypesHtml = `<div class="lead-types-section">
-      <div class="lead-types-header">Lead types for this script</div>
-      <div class="lead-types-hint">Match your leads to this script using the Lead Type field in GHL, or the filter noted below.</div>
-      <div class="lead-types-tags">${page.leadTypes.map(t => {
-        const isFilter = t.startsWith('Filter by') || t.includes('is not empty');
-        return `<span class="lead-tag${isFilter ? ' lead-tag-filter' : ''}">${t}</span>`;
-      }).join('')}</div>
-    </div>`;
-  }
-  const objList = obj[page.objections] || obj.medicare;
-  document.getElementById('main-content').innerHTML = `
-    <div class="page-badge">${page.badge}</div>
-    <div class="page-title">${page.title}</div>
-    <div class="page-subtitle">${page.subtitle}</div>
-    <div class="context-box"><div class="context-icon">i</div><div class="context-text">${page.context}</div></div>
-    ${leadTypesHtml}
-    ${scriptsHtml}
-    ${page.objections === null ? '' : `<div class="divider"></div>${buildObjections(objList)}`}
-  `;
+const PROPS = (() => { const d = {"accent":{"editor":"color","default":"#1F4FB8","options":["#1F4FB8","#0F766E","#B45309","#6D28D9"]},"$preview":{"width":1440,"height":1400}}; const p = {}; for (const k in d) if (d[k] && 'default' in d[k]) p[k] = d[k].default; return p; })();
+const comp = new Component(PROPS);
+const TPL = document.getElementById('tpl').content;
+const EVT = { onclick: 'click', onchange: 'input' };
+function look(path, scope) {
+  path = path.trim();
+  if (path === 'true') return true; if (path === 'false') return false;
+  return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
 }
+function interp(str, scope) {
+  return str.replace(/\{\{([^}]*)\}\}/g, (_, p) => { const v = look(p, scope); return v == null ? '' : String(v); });
+}
+function proc(node, scope, outParent) {
+  if (node.nodeType === 3) { outParent.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-for') {
+    const list = look(node.getAttribute('list').replace(/[{}]/g, ''), scope) || [];
+    const as = node.getAttribute('as');
+    list.forEach((item) => { const sc = Object.assign(Object.create(scope), { [as]: item }); node.childNodes.forEach((c) => proc(c, sc, outParent)); });
+    return;
+  }
+  if (tag === 'sc-if') {
+    if (look(node.getAttribute('value').replace(/[{}]/g, ''), scope)) node.childNodes.forEach((c) => proc(c, scope, outParent));
+    return;
+  }
+  const el = node.cloneNode(false);
+  for (const a of Array.from(node.attributes)) {
+    if (a.name.startsWith('hint-')) { el.removeAttribute(a.name); continue; }
+    if (a.value.indexOf('{{') === -1) continue;
+    const ev = EVT[a.name.toLowerCase()];
+    if (ev) {
+      el.removeAttribute(a.name);
+      const fn = look(a.value.replace(/[{}]/g, ''), scope);
+      if (typeof fn === 'function') el.addEventListener(ev, fn);
+      continue;
+    }
+    const v = interp(a.value, scope);
+    el.setAttribute(a.name, v);
+    if (a.name === 'value') el.value = v;
+  }
+  node.childNodes.forEach((c) => proc(c, scope, el));
+  outParent.appendChild(el);
+}
+let pending = false;
+function scheduleRender() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+function render() {
+  pending = false;
+  const act = document.activeElement, id = act && act.id, pos = act && act.selectionStart;
+  const frag = document.createDocumentFragment();
+  const vals = comp.renderVals();
+  TPL.childNodes.forEach((c) => proc(c, vals, frag));
+  const root = document.getElementById('app');
+  const scrolled = [];
+  root.querySelectorAll('nav, main, section, div, ul').forEach((n, i) => { if (n.scrollTop) scrolled.push([i, n.scrollTop]); });
+  const wy = window.scrollY;
+  root.replaceChildren(frag);
+  const all = root.querySelectorAll('nav, main, section, div, ul');
+  scrolled.forEach(([i, t]) => { if (all[i]) all[i].scrollTop = t; });
+  window.scrollTo(0, wy);
+  if (id) { const n = document.getElementById(id); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }
+}
+render();
 
-show('med-standard');
 </script>
+</body>
+</html>
