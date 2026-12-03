@@ -394,6 +394,7 @@ class Component extends DCLogic {
     pull.push({ field: "Lead List", op: "is", value: l.name, note: "In the Prospecting folder. A lead added today gets this field by 1 AM tonight." });
     pull.push({ field: "Phone", op: "is", value: "not empty", note: "" });
     pull.push({ field: "DND", op: "is", value: "off", note: "" });
+    pull.push({ field: "City (pick)", op: "is", value: "pick a city from the list", note: "Optional. Top of the Prospecting folder. One city per filter: for more cities, click Add Filter and add another City (pick); GHL matches any of them. Or use the regular City field, Is any of, and type Geneva,Batavia." });
     if (l.script === "dataCap") pull.push({ field: "Medicare Carrier", op: "is", value: "one carrier at a time", note: "So you can name their plan on the call." });
     else if (isMed) pull.push({ field: "Medicare Carrier / Medicare Plan Type", op: "optional", value: "narrow by carrier or plan", note: "" });
     pull.forEach((p, i) => { p.n = i + 1; p.hasNote = !!p.note; });
