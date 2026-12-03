@@ -396,7 +396,6 @@ class Component extends DCLogic {
     pull.push({ field: "DND", op: "is", value: "off", note: "" });
     if (l.script === "dataCap") pull.push({ field: "Medicare Carrier", op: "is", value: "one carrier at a time", note: "So you can name their plan on the call." });
     else if (isMed) pull.push({ field: "Medicare Carrier / Medicare Plan Type", op: "optional", value: "narrow by carrier or plan", note: "" });
-    pull.push({ field: "Tag", op: "is", value: "your area tag", note: "Ask Ryan for the exact tag names." });
     pull.forEach((p, i) => { p.n = i + 1; p.hasNote = !!p.note; });
 
     const badgeColors = {
