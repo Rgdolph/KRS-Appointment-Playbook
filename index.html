@@ -35,6 +35,9 @@ button:focus-visible{outline:2px solid #1F4FB8;outline-offset:2px}
       <span style="padding: 6px 10px; border-radius: 999px; background: #22303F; color: #DDE6F2">Approved = read word for word</span>
       <span style="padding: 6px 10px; border-radius: 999px; background: #22303F; color: #DDE6F2">Old playbook = proven wording</span>
       <span style="padding: 6px 10px; border-radius: 999px; background: #3A2A12; color: #F7D9A8">Draft = waiting on Ryan</span>
+      <sc-if value="{{inFrame}}" hint-placeholder-val="{{ true }}">
+        <a href="https://rgdolph.github.io/KRS-Appointment-Playbook/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border-radius: 8px; background: #FFFFFF; color: #14181F; font-size: 13px; font-weight: 700; text-decoration: none">View Outside of Flight<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </sc-if>
     </div>
   </header>
 
@@ -429,6 +432,7 @@ class Component extends DCLogic {
     return {
       accent, chips, groups, sel, scr, opener, objs, pull,
       q: st.q, textOnly: st.textOnly, noResults: groups.length === 0,
+      inFrame: (() => { try { return window.top !== window.self; } catch (e) { return true; } })(),
       close: "I'll be in your area in [City] next week. Do mornings or afternoons work better?",
       onSearch: (e) => this.setState({ q: e.target.value }),
       toggleText: () => this.setState({ textOnly: !st.textOnly })
